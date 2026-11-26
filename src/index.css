@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Palette and font names from the Jothe spec. Zari is for borders only. */
+@theme {
+  --color-silk: #7b1e3a;
+  --color-terracotta: #9c4a2f;
+  --color-zari: #c9952b;
+  --color-turmeric: #e9a93a;
+  --color-leaf: #2f6b4f;
+  --color-blush: #f1d9d3;
+  --color-stone: #ebdccb;
+  --color-jasmine: #fbf4e9;
+  --color-card: #fffdf9;
+  --color-ink: #2b1b17;
+
+  --font-kannada: "Noto Serif Kannada", serif;
+  --font-heading: "Fraunces", serif;
+  --font-body: "Atkinson Hyperlegible", "Noto Sans Kannada", sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--color-jasmine);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-silk);
+  outline-offset: 3px;
+}
