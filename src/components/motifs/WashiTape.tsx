@@ -18,18 +18,16 @@ export function WashiTape({ variant = 'ilkal' }: { variant?: 'ilkal' | 'kasuti' 
         </>
       ) : (
         <>
-          {/* Kasuti embroidery: small terracotta cross-stitches on cream */}
+          {/* Kasuti embroidery: rows of tiny cross-stitches with zari dots, like hand embroidery */}
           <rect width="96" height="22" fill="#FBF4E9" stroke="#C9952B" strokeWidth="1" />
-          {Array.from({ length: 8 }, (_, i) => {
-            const x = 6 + i * 12
+          {Array.from({ length: 11 }, (_, i) => {
+            const x = 5 + i * 8
             return (
-              <path
-                key={i}
-                d={`M${x} 7 l6 8 M${x + 6} 7 l-6 8`}
-                stroke="#9C4A2F"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
+              <g key={i}>
+                <path d={`M${x} 6.5 l3 3 M${x + 3} 6.5 l-3 3`} stroke="#9C4A2F" strokeWidth="1.1" strokeLinecap="round" />
+                <path d={`M${x} 12.5 l3 3 M${x + 3} 12.5 l-3 3`} stroke="#7B1E3A" strokeWidth="1.1" strokeLinecap="round" />
+                <circle cx={x + 5.5} cy="11" r="0.9" fill="#C9952B" />
+              </g>
             )
           })}
         </>
