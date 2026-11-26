@@ -1,4 +1,28 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import type { Chit, HelpType, Source, SusScore } from '../types.ts'
+
+// SUPABASE MODE: when both keys are in .env.local, chits are shared online between all phones.
+// LOCAL MODE: without the keys, chits stay in this browser only (good for demos).
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabase: SupabaseClient | null = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null
+
+/** True when the app is connected to the shared Supabase database. */
+export const isCloud = supabase !== null
+
+/** Turns a Supabase error into a normal JavaScript error. */
+function fail(error: { message: string } | null, what: string): never {
+  throw new Error(`${what}: ${error?.message ?? 'unknown error'}`)
+}
+
+/** Uploads a voice recording to the 'voice' storage bucket and returns its public link. */
+async function uploadAudio(db: SupabaseClient, blob: Blob): Promise<string> {
+  const extension = blob.type.includes('mp4') ? 'm4a' : blob.type.includes('ogg') ? 'ogg' : 'webm'
+  const path = `${crypto.randomUUID()}.${extension}`
+  const { error } = await db.storage.from('voice').upload(path, blob, { contentType: blob.type || 'audio/webm' })
+  if (error) fail(error, 'Could not upload recording')
+  return db.storage.from('voice').getPublicUrl(path).data.publicUrl
+}
 
 const CHITS_KEY = 'jothe-chits'
 const SUS_KEY = 'jothe-sus'
@@ -167,6 +191,11 @@ function nextNumber(chits: Chit[]): number {
 
 /** Returns every chit, newest first. Local mode until Supabase is added. */
 export async function getChits(): Promise<Chit[]> {
+  if (supabase) {
+    const { data, error } = await supabase.from('chits').select('*').order('created_at', { ascending: false })
+    if (error) fail(error, 'Could not load chits')
+    return (data ?? []) as Chit[]
+  }
   return readChits()
     .slice()
     .sort((a, b) => b.created_at.localeCompare(a.created_at))
@@ -174,6 +203,13 @@ export async function getChits(): Promise<Chit[]> {
 
 /** Saves a new chit on this phone. Audio, if any, is kept as a data URL. */
 export async function createChit(input: ChitInput, audioBlob?: Blob): Promise<Chit> {
+  if (supabase) {
+    const audio_url = audioBlob ? await uploadAudio(supabase, audioBlob) : null
+    // id, number, created_at and status are filled in by the database.
+    const { data, error } = await supabase.from('chits').insert({ ...input, audio_url }).select().single()
+    if (error) fail(error, 'Could not save chit')
+    return data as Chit
+  }
   const chits = readChits()
   const audio_url = audioBlob ? await blobToDataUrl(audioBlob) : null
   const chit: Chit = {
@@ -206,6 +242,11 @@ export async function createChit(input: ChitInput, audioBlob?: Blob): Promise<Ch
 
 /** Updates one chit and returns the saved copy. */
 export async function updateChit(id: string, changes: Partial<Chit>): Promise<Chit> {
+  if (supabase) {
+    const { data, error } = await supabase.from('chits').update(changes).eq('id', id).select().single()
+    if (error) fail(error, 'Could not update chit')
+    return data as Chit
+  }
   const chits = readChits()
   const index = chits.findIndex((chit) => chit.id === id)
   if (index < 0) throw new Error('Chit not found')
@@ -219,16 +260,31 @@ export async function updateChit(id: string, changes: Partial<Chit>): Promise<Ch
 
 /** Deletes the six sample chits so only real requests are counted. */
 export async function removeDemoChits(): Promise<void> {
+  if (supabase) {
+    const { error } = await supabase.from('chits').delete().eq('is_demo', true)
+    if (error) fail(error, 'Could not remove demo chits')
+    return
+  }
   writeChits(readChits().filter((chit) => !chit.is_demo))
 }
 
 /** Returns every saved SUS score. */
 export async function getSusScores(): Promise<SusScore[]> {
+  if (supabase) {
+    const { data, error } = await supabase.from('sus_scores').select('*').order('created_at')
+    if (error) fail(error, 'Could not load SUS scores')
+    return (data ?? []) as SusScore[]
+  }
   return readScores()
 }
 
 /** Stores one SUS survey on this phone. */
 export async function saveSusScore(input: SusInput): Promise<SusScore> {
+  if (supabase) {
+    const { data, error } = await supabase.from('sus_scores').insert(input).select().single()
+    if (error) fail(error, 'Could not save SUS score')
+    return data as SusScore
+  }
   const scores = readScores()
   const score: SusScore = {
     id: crypto.randomUUID(),
