@@ -53,3 +53,23 @@ button {
   outline: 3px solid var(--color-silk);
   outline-offset: 3px;
 }
+
+@keyframes ilkalShimmer {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ilkal-shimmer {
+  animation: ilkalShimmer 3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilkal-shimmer {
+    animation: none;
+  }
+}

@@ -4,11 +4,14 @@ import { ConfirmCard } from '../components/dial/ConfirmCard.tsx'
 import { Keypad } from '../components/dial/Keypad.tsx'
 import { ProfileForm } from '../components/dial/ProfileForm.tsx'
 import { SuccessCard } from '../components/dial/SuccessCard.tsx'
+import { ElderQuote } from '../components/ElderQuote.tsx'
 import { Greeting } from '../components/Greeting.tsx'
 import { NamaskaraHands } from '../components/motifs/NamaskaraHands.tsx'
+import { EldersIllustration, HelpersIllustration } from '../components/PeopleOfJothe.tsx'
 import { useSettings } from '../context/AppSettings.tsx'
 import { fill, headingClass, keyLabel, t } from '../i18n.ts'
 import { createChit } from '../lib/api.ts'
+import { playTempleBell } from '../lib/bell.ts'
 import { DIAL_KEYS, type DialKey } from '../lib/keys.ts'
 import { loadProfile, saveProfile, type ElderProfile } from '../lib/profile.ts'
 import { addTap, beginMeasuring, finishSession, readSession } from '../lib/session.ts'
@@ -19,7 +22,7 @@ type Step = 'keypad' | 'confirm' | 'profile' | 'success'
 
 /** Main Dial Jothe screen with the phone-style keypad and confirm flow. */
 export function DialPage() {
-  const { lang } = useSettings()
+  const { lang, bellOn } = useSettings()
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>('keypad')
   const [selectedKey, setSelectedKey] = useState<DialKey | null>(null)
@@ -132,6 +135,7 @@ export function DialPage() {
         taps,
       })
       finishSession()
+      if (bellOn) playTempleBell()
       setSavedChit(chit)
       setStep('success')
       speak(t(lang, 'success'), lang)
@@ -171,10 +175,55 @@ export function DialPage() {
     beginMeasuring(true)
   }
 
+  if (step !== 'keypad') {
+    return (
+      <div className="mx-auto w-full max-w-md px-4 pb-8 pt-2">
+        {step === 'confirm' && selectedKey?.helpType ? (
+          <div className="mt-2 space-y-4">
+            <ConfirmCard
+              digit={selectedKey.digit}
+              helpType={selectedKey.helpType}
+              saving={saving}
+              onSend={handleConfirmSend}
+              onBack={handleBackToKeypad}
+            />
+            {saveError ? (
+              <p role="alert" className="rounded-2xl border-2 border-silk bg-blush px-4 py-3 text-[18px] font-bold text-silk">
+                {saveError}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+
+        {step === 'profile' ? (
+          <div className="mt-2">
+            <ProfileForm
+              saving={saving}
+              error={saveError}
+              onSubmit={handleProfileSubmit}
+              onBack={() => setStep('confirm')}
+            />
+          </div>
+        ) : null}
+
+        {step === 'success' && savedChit ? (
+          <div className="mt-2">
+            <SuccessCard chit={savedChit} onDone={handleBackToKeypad} />
+          </div>
+        ) : null}
+      </div>
+    )
+  }
+
   return (
-    <div className="mx-auto w-full max-w-md px-4 pb-8 pt-2">
-      {step === 'keypad' ? (
-        <>
+    <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-2">
+      <div className="lg:grid lg:grid-cols-[1fr_minmax(0,28rem)_1fr] lg:items-center lg:gap-6">
+        <aside className="hidden lg:flex lg:flex-col lg:items-center lg:gap-4">
+          <EldersIllustration />
+          <ElderQuote />
+        </aside>
+
+        <div className="mx-auto w-full max-w-md">
           <div className="flex items-center gap-3">
             <NamaskaraHands />
             <div>
@@ -209,43 +258,16 @@ export function DialPage() {
               {t(lang, 'students')}
             </Link>
           </div>
-        </>
-      ) : null}
 
-      {step === 'confirm' && selectedKey?.helpType ? (
-        <div className="mt-2 space-y-4">
-          <ConfirmCard
-            digit={selectedKey.digit}
-            helpType={selectedKey.helpType}
-            saving={saving}
-            onSend={handleConfirmSend}
-            onBack={handleBackToKeypad}
-          />
-          {saveError ? (
-            <p role="alert" className="rounded-2xl border-2 border-silk bg-blush px-4 py-3 text-[18px] font-bold text-silk">
-              {saveError}
-            </p>
-          ) : null}
+          <div className="mt-5 lg:hidden">
+            <ElderQuote />
+          </div>
         </div>
-      ) : null}
 
-      {step === 'profile' ? (
-        <div className="mt-2">
-          <ProfileForm
-            saving={saving}
-            error={saveError}
-            onSubmit={handleProfileSubmit}
-            onBack={() => setStep('confirm')}
-          />
-        </div>
-      ) : null}
-
-      {step === 'success' && savedChit ? (
-        <div className="mt-2">
-          <SuccessCard chit={savedChit} onDone={handleBackToKeypad} />
-        </div>
-      ) : null}
+        <aside className="hidden lg:flex lg:flex-col lg:items-center">
+          <HelpersIllustration />
+        </aside>
+      </div>
     </div>
   )
 }
-

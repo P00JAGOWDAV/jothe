@@ -15,6 +15,12 @@ const copy = {
     langKn: 'ಕನ್ನಡ',
     bigger: 'A+',
     biggerLabel: 'Bigger text',
+    bellLabel: 'Temple bell sound',
+    eldersLabel: 'our elders',
+    helpersLabel: 'our helpers',
+    quote1: 'They held our hands once. Now we hold theirs.',
+    quote2: "Our elders built this street. Now it's our turn to walk with them.",
+    quote3: "They gave us their whole lives. Let's give them some of our time.",
     greet1: 'ನಮಸ್ಕಾರ',
     greet2: 'Namaskara',
     greet3: 'Welcome',
@@ -74,6 +80,12 @@ const copy = {
     langKn: 'ಕನ್ನಡ',
     bigger: 'A+',
     biggerLabel: 'ದೊಡ್ಡ ಅಕ್ಷರ',
+    bellLabel: 'ಗಂಟೆಯ ಶಬ್ದ',
+    eldersLabel: 'ನಮ್ಮ ಹಿರಿಯರು',
+    helpersLabel: 'ನಮ್ಮ ಸಹಾಯಕರು',
+    quote1: 'ಒಮ್ಮೆ ಅವರು ನಮ್ಮ ಕೈ ಹಿಡಿದರು, ಈಗ ನಾವು ಅವರ ಕೈ ಹಿಡಿಯೋಣ.',
+    quote2: 'ನಮ್ಮ ಹಿರಿಯರು ಈ ಬೀದಿಯನ್ನು ಕಟ್ಟಿದರು. ಈಗ ಅವರ ಜೊತೆ ನಡೆಯುವ ಸರದಿ ನಮ್ಮದು.',
+    quote3: 'ಅವರು ನಮಗಾಗಿ ತಮ್ಮ ಜೀವನ ಕೊಟ್ಟರು; ನಾವು ಅವರಿಗೆ ನಮ್ಮ ಸಮಯ ಕೊಡೋಣ.',
     greet1: 'ನಮಸ್ಕಾರ',
     greet2: 'Namaskara',
     greet3: 'Welcome',
@@ -139,6 +151,7 @@ const keyCopy = {
 } as const
 
 export const GREETING_KEYS = ['greet1', 'greet2', 'greet3'] as const
+export const QUOTE_KEYS = ['quote1', 'quote2', 'quote3'] as const
 
 export const AREAS = [
   { value: 'Jayanagar', en: 'Jayanagar', kn: 'ಜಯನಗರ' },

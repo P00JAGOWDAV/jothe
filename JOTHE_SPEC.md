@@ -58,8 +58,8 @@ Avoid: purple/blue gradients, glassmorphism, emoji as icons, stock photos, tiny 
 
 ### Cultural motifs (draw as small inline SVG React components in `src/components/motifs/`)
 
-- `JasmineGarland`: a row of small white jasmine buds with zari outline across the top of every page; sways gently.
-- `NamaskaraHands`: simple folded-hands line illustration (silk strokes) that bows gently every few seconds.
+- `IlkalBorder`: full-width 22px silk-maroon band with thin/thick zari stripes and softly shimmering turmeric diamonds across the top of every page.
+- `NamaskaraHands`: two palms pressed together with upright fingers, visible thumbs, blush wrist cuffs, silk outline and card fill that bows gently every few seconds.
 - `RangoliDivider`: symmetric dot-and-petal rangoli in terracotta/zari that draws itself (stroke-dashoffset) when scrolled into view.
 - `ChannapatnaTop`: spinning-top toy in turmeric/silk/leaf stripes, used as the loading spinner.
 - `WashiTape`: a strip on top of each chit; pattern alternates Ilkal-border stripes (silk/zari) and Kasuti cross-stitch (terracotta dots).
@@ -76,7 +76,7 @@ Avoid: purple/blue gradients, glassmorphism, emoji as icons, stock photos, tiny 
 
 ### `/` — Dial Jothe (home, keypad first)
 
-Top: JasmineGarland, logo "Jothe ಜೊತೆ", buttons for language (EN/ಕನ್ನಡ) and A+ (bigger text, scale 1.15).
+Top: IlkalBorder, animated logo ("Jothe" / "ಜೊತೆ" one at a time), buttons for language (EN/ಕನ್ನಡ), A+ (bigger text, scale 1.15), and temple-bell chime toggle.
 Greeting with NamaskaraHands. Subtitle: "Press a number for help" / "ಸಹಾಯಕ್ಕೆ ಒಂದು ಸಂಖ್ಯೆ ಒತ್ತಿ".
 3×4 keypad (card fill, 2px zari border, radius 24px, digit in silk 44px bold, label 15px ink under it):
 
@@ -161,7 +161,7 @@ Elder Line 14567 for serious issues, 112 for emergencies), team placeholders (4 
 
 ### Layout on every page
 
-JasmineGarland, header (logo, nav: Dial · Write · Board · Impact · About, language, A+), footer:
+IlkalBorder, header (animated logo, nav: Dial · Write · Board · Impact · About, language, A+, bell toggle), footer:
 "Emergency, pension or legal trouble? Call Elder Line 14567 (8 am–8 pm)." + "A community project by
 3rd semester students of [College]."
 
@@ -202,7 +202,7 @@ Measurement: start a timer and tap counter when the elder lands on `/` or `/writ
 1. **Foundation + Dial Jothe**: Tailwind setup in `vite.config.ts` and `src/index.css` (@theme palette
    + fonts), fonts in `index.html`, router with all routes (placeholder pages), Layout (garland, header,
    footer), `i18n.ts` + `AppSettings` context (language, bigText in localStorage), `speak()` helper,
-   motifs JasmineGarland + NamaskaraHands, the full keypad, confirm, first-time profile, success screen,
+   motifs IlkalBorder + NamaskaraHands, the full keypad, confirm, first-time profile, success screen,
    `types.ts` + `api.ts` in LOCAL MODE.
 2. **Speak flow** (`/speak`).
 3. **Write a chit + Help board** (`/write`, `/board`, ChitCard, WashiTape, ChannapatnaTop, RangoliDivider).
@@ -211,3 +211,13 @@ Measurement: start a timer and tap counter when the elder lands on `/` or `/writ
 6. **Polish**: check every page at 360/390/768/1440px, contrast, keyboard focus, animations, no console errors.
 
 After each milestone: list the files you created/changed and one sentence on what each does.
+
+## 7. Design additions
+
+1. **IlkalBorder (`src/components/motifs/IlkalBorder.tsx`)**: replaces `JasmineGarland` on every page with a full-width ~22px silk-maroon (`#7B1E3A`) band, thin top and thicker bottom zari (`#C9952B`) stripes, and an SVG `<pattern>` row of turmeric (`#E9A93A`) diamonds that shimmer over a 3 s cycle (static under `prefers-reduced-motion`).
+2. **Animated Logo (`src/components/Logo.tsx`)**: replaces side-by-side "Jothe ಜೊತೆ" with a single-spot SVG logo (`aria-label="Jothe"`) on a 10 s loop: 0–1.6 s draws "Jothe" (Fraunces) stroke in silk, fills silk, pops zari rangoli dots, holds until 4.2 s, fades out by 4.8 s; 5–6.6 s draws "ಜೊತೆ" (Noto Serif Kannada) the same way, fills, pops zari dots, holds, fades out by 9.8 s. Under `prefers-reduced-motion`, shows only static filled "Jothe".
+3. **People of Jothe (`src/components/PeopleOfJothe.tsx`)**: flat Pinterest-style SVG illustrations shown beside the keypad on screens `>= 1024px` while keeping the keypad centered: left ("our elders" in Caveat, terracotta) shows an ajji in a silk-maroon saree with zari border, white hair bun, and round glasses nodding gently plus an ajja in a blush kurta tapping his walking stick; right ("our helpers") shows two college students (one in turmeric, one in leaf green with a backpack) waving every few seconds. Each group stands on a soft stone (`#EBDCCB`) ground ellipse; motion stops under `prefers-reduced-motion`.
+4. **Elder quotes (`src/components/ElderQuote.tsx`)**: rotating bilingual quotes in Caveat (`ink` colour) with small decorative zari dots before and after, cycling every 8 s with a fade; placed under the elders on desktop and below the keypad on phones.
+5. **NamaskaraHands (`src/components/motifs/NamaskaraHands.tsx`)**: redrawn as two clear palms pressed together with upright fingers, visible thumbs, blush wrist cuffs, silk outline, card fill, and gentle bow.
+6. **Temple-bell chime (`src/lib/bell.ts`)**: Web Audio API soft bell built from 3 decaying sine partials (~880, 1320, 2210 Hz, ~1.6 s, low volume) played when a chit is sent; OFF by default, toggled via a `Bell` / `BellOff` button in the header and saved in `localStorage` as `"jothe-bell"`.
+7. **Festival mode (`src/lib/festivals.ts`, `src/components/FestivalDecor.tsx`)**: shows a bilingual greeting pill under the header and non-interactive (`pointer-events: none`) seasonal decorations placed below `IlkalBorder` (or along the bottom for Deepavali) only during 2026–2027 ranges for Kannada Rajyotsava, Deepavali, Mysuru Dasara, Makara Sankranti, and Ugadi, or when forced with `?festival=rajyotsava|deepavali|dasara|sankranti|ugadi`.
