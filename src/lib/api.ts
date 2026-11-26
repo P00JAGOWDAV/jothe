@@ -217,6 +217,11 @@ export async function updateChit(id: string, changes: Partial<Chit>): Promise<Ch
   return next
 }
 
+/** Deletes the six sample chits so only real requests are counted. */
+export async function removeDemoChits(): Promise<void> {
+  writeChits(readChits().filter((chit) => !chit.is_demo))
+}
+
 /** Returns every saved SUS score. */
 export async function getSusScores(): Promise<SusScore[]> {
   return readScores()

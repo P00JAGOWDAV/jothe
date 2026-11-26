@@ -1,0 +1,39 @@
+/** A strip of washi tape that "holds" a chit on the board. Two Karnataka patterns. */
+export function WashiTape({ variant = 'ilkal' }: { variant?: 'ilkal' | 'kasuti' }) {
+  return (
+    <svg
+      viewBox="0 0 96 22"
+      className="absolute -top-3 left-1/2 h-[22px] w-24 -translate-x-1/2 rotate-[-3deg] opacity-90"
+      aria-hidden="true"
+    >
+      {variant === 'ilkal' ? (
+        <>
+          {/* Ilkal saree border: silk band with zari stripes */}
+          <rect width="96" height="22" fill="#7B1E3A" />
+          <rect y="3" width="96" height="2" fill="#C9952B" />
+          <rect y="16" width="96" height="3" fill="#C9952B" />
+          {Array.from({ length: 8 }, (_, i) => (
+            <polygon key={i} points={`${6 + i * 12},10.5 ${9 + i * 12},7.5 ${12 + i * 12},10.5 ${9 + i * 12},13.5`} fill="#E9A93A" />
+          ))}
+        </>
+      ) : (
+        <>
+          {/* Kasuti embroidery: small terracotta cross-stitches on cream */}
+          <rect width="96" height="22" fill="#FBF4E9" stroke="#C9952B" strokeWidth="1" />
+          {Array.from({ length: 8 }, (_, i) => {
+            const x = 6 + i * 12
+            return (
+              <path
+                key={i}
+                d={`M${x} 7 l6 8 M${x + 6} 7 l-6 8`}
+                stroke="#9C4A2F"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            )
+          })}
+        </>
+      )}
+    </svg>
+  )
+}
