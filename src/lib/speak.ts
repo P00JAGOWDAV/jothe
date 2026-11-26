@@ -1,9 +1,7 @@
-import type { Lang } from '../i18n.ts'
-
 let ticket = 0
 
-/** Reads a short phrase aloud. Stays quiet if this phone cannot speak. */
-export function speak(text: string, lang: Lang) {
+/** Reads a short phrase aloud in the given language ('en', 'kn', or BCP-47 tag). Stays quiet if unsupported. */
+export function speak(text: string, lang: string) {
   try {
     const synth = window.speechSynthesis
     if (!synth || !text.trim()) return
@@ -13,7 +11,7 @@ export function speak(text: string, lang: Lang) {
       if (mine !== ticket) return
       try {
         const utterance = new SpeechSynthesisUtterance(text)
-        utterance.lang = lang === 'kn' ? 'kn-IN' : 'en-IN'
+        utterance.lang = lang === 'kn' ? 'kn-IN' : lang === 'en' ? 'en-IN' : lang
         utterance.rate = 0.9
         synth.speak(utterance)
       } catch {
