@@ -10,7 +10,7 @@ import { createChit } from '../lib/api.ts'
 import { playTempleBell } from '../lib/bell.ts'
 import { loadProfile, saveProfile, type ElderProfile } from '../lib/profile.ts'
 import { addTap, beginMeasuring, finishSession, readSession } from '../lib/session.ts'
-import { speak } from '../lib/speak.ts'
+import { setRecordingActive, speak, stopSpeaking } from '../lib/speak.ts'
 import { SPEAK_LANGUAGES, type SpeakLanguage } from '../lib/speakLanguages.ts'
 import type { Chit } from '../types.ts'
 
@@ -106,6 +106,7 @@ export function SpeakPage() {
   /** Stops any active microphone stream, recorder, timer, and speech recognizer. */
   const cleanupCapture = useCallback((goToReview: boolean) => {
     shouldReviewRef.current = goToReview
+    setRecordingActive(false) // guide voice may speak again
     if (timerRef.current) {
       window.clearInterval(timerRef.current)
       timerRef.current = null
@@ -167,7 +168,12 @@ export function SpeakPage() {
     setLiveTranscript('')
     transcriptRef.current = ''
 
+    // Silence the guide and block it from speaking while the mic is on.
+    stopSpeaking()
+    setRecordingActive(true)
+
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setRecordingActive(false)
       setMicDenied(true)
       speak(t(lang, 'speakMicDenied'), lang)
       return
@@ -177,10 +183,14 @@ export function SpeakPage() {
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true })
     } catch {
+      setRecordingActive(false)
       setMicDenied(true)
       speak(t(lang, 'speakMicDenied'), lang)
       return
     }
+
+    // Wait 200 ms so the last sound of the guide voice has fully stopped before we listen.
+    await new Promise((resolve) => window.setTimeout(resolve, 200))
 
     streamRef.current = stream
     const chunks: BlobPart[] = []
@@ -190,6 +200,7 @@ export function SpeakPage() {
     } catch {
       stream.getTracks().forEach((track) => track.stop())
       streamRef.current = null
+      setRecordingActive(false)
       setMicDenied(true)
       speak(t(lang, 'speakMicDenied'), lang)
       return

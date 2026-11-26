@@ -1,14 +1,32 @@
 let ticket = 0
+let recordingActive = false
 
-/** Reads a short phrase aloud in the given language ('en', 'kn', or BCP-47 tag). Stays quiet if unsupported. */
+/** Tells the guide voice whether the microphone is recording. While true, the guide stays silent. */
+export function setRecordingActive(active: boolean) {
+  recordingActive = active
+  if (active) stopSpeaking()
+}
+
+/** Stops the guide voice immediately, including any sentence that was about to start. */
+export function stopSpeaking() {
+  ticket += 1 // cancels a sentence still waiting in the 60 ms timer below
+  try {
+    window.speechSynthesis?.cancel()
+  } catch {
+    // Voice is a help, not a requirement.
+  }
+}
+
+/** Reads a short phrase aloud in the given language ('en', 'kn', or BCP-47 tag). Stays quiet if unsupported or while recording. */
 export function speak(text: string, lang: string) {
+  if (recordingActive) return // never let the guide voice get into a recording
   try {
     const synth = window.speechSynthesis
     if (!synth || !text.trim()) return
     const mine = ++ticket
     synth.cancel()
     window.setTimeout(() => {
-      if (mine !== ticket) return
+      if (mine !== ticket || recordingActive) return
       try {
         const utterance = new SpeechSynthesisUtterance(text)
         utterance.lang = lang === 'kn' ? 'kn-IN' : lang === 'en' ? 'en-IN' : lang

@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Bell, BellOff } from 'lucide-react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useSettings } from '../context/AppSettings.tsx'
 import { headingClass, t, type CopyKey } from '../i18n.ts'
 import { getActiveFestival } from '../lib/festivals.ts'
+import { stopSpeaking } from '../lib/speak.ts'
 import { FestivalDecor } from './FestivalDecor.tsx'
 import { Logo } from './Logo.tsx'
 import { IlkalBorder } from './motifs/IlkalBorder.tsx'
@@ -18,9 +19,8 @@ const NAV: Array<{ to: string; key: CopyKey; end?: boolean }> = [
 
 /** Styles a nav link, with an underline on the page you are on. */
 function navClass(active: boolean) {
-  return `inline-flex min-h-14 items-center rounded-xl px-3 text-[18px] font-bold focus-visible:outline-2 focus-visible:outline-zari focus-visible:outline-offset-4 ${
-    active ? 'text-silk underline decoration-zari decoration-2 underline-offset-4' : 'text-terracotta'
-  }`
+  return `inline-flex min-h-14 items-center rounded-xl px-3 text-[18px] font-bold focus-visible:outline-2 focus-visible:outline-zari focus-visible:outline-offset-4 ${active ? 'text-silk underline decoration-zari decoration-2 underline-offset-4' : 'text-terracotta'
+    }`
 }
 
 /** Draws the Ilkal border, header, festival layer, page, and footer used on every screen. */
@@ -28,6 +28,17 @@ export function Layout() {
   const { lang, bigText, bellOn, setLang, setBigText, setBellOn } = useSettings()
   const location = useLocation()
   const festival = getActiveFestival(location.search)
+
+  // Any tap or key press anywhere silences the guide voice straight away.
+  // 'capture: true' runs this BEFORE the button's own click, so the button can then speak its new sentence.
+  useEffect(() => {
+    window.addEventListener('pointerdown', stopSpeaking, { capture: true })
+    window.addEventListener('keydown', stopSpeaking, { capture: true })
+    return () => {
+      window.removeEventListener('pointerdown', stopSpeaking, { capture: true })
+      window.removeEventListener('keydown', stopSpeaking, { capture: true })
+    }
+  }, [])
 
   return (
     <div
