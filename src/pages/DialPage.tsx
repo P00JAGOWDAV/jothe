@@ -4,6 +4,9 @@ import { ConfirmCard } from '../components/dial/ConfirmCard.tsx'
 import { Keypad } from '../components/dial/Keypad.tsx'
 import { ProfileForm } from '../components/dial/ProfileForm.tsx'
 import { SuccessCard } from '../components/dial/SuccessCard.tsx'
+import { ChannapatnaToy } from '../components/ChannapatnaToy.tsx'
+import { ChitJourney } from '../components/ChitJourney.tsx'
+import { DidYouKnow } from '../components/DidYouKnow.tsx'
 import { ElderQuote } from '../components/ElderQuote.tsx'
 import { Greeting } from '../components/Greeting.tsx'
 import { NamaskaraHands } from '../components/motifs/NamaskaraHands.tsx'
@@ -217,13 +220,18 @@ export function DialPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-2">
-      <div className="lg:grid lg:grid-cols-[1fr_minmax(0,28rem)_1fr] lg:items-center lg:gap-6">
-        <aside className="hidden lg:flex lg:flex-col lg:items-center lg:gap-4">
+      <div className="lg:grid lg:grid-cols-[1fr_minmax(0,28rem)_1fr] lg:grid-rows-[auto_auto_auto] lg:items-center lg:gap-x-6 lg:gap-y-4">
+        <div className="hidden lg:col-start-1 lg:row-start-1 lg:flex lg:justify-center lg:self-end">
+          <DidYouKnow />
+        </div>
+        <div className="hidden lg:col-start-1 lg:row-start-2 lg:flex lg:justify-center lg:self-end">
           <EldersIllustration />
+        </div>
+        <div className="hidden lg:col-start-1 lg:row-start-3 lg:flex lg:justify-center lg:self-start">
           <ElderQuote />
-        </aside>
+        </div>
 
-        <div className="mx-auto w-full max-w-md">
+        <div className="mx-auto w-full max-w-md lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:self-center">
           <div className="flex items-center gap-3">
             <NamaskaraHands />
             <div>
@@ -259,14 +267,21 @@ export function DialPage() {
             </Link>
           </div>
 
-          <div className="mt-5 lg:hidden">
+          <div className="mt-5 space-y-4 lg:hidden">
             <ElderQuote />
+            <ChitJourney />
           </div>
         </div>
 
-        <aside className="hidden lg:flex lg:flex-col lg:items-center">
+        <div className="hidden lg:col-start-3 lg:row-start-1 lg:flex lg:justify-center lg:self-end">
+          <ChitJourney />
+        </div>
+        <div className="hidden lg:col-start-3 lg:row-start-2 lg:flex lg:justify-center lg:self-end">
           <HelpersIllustration />
-        </aside>
+        </div>
+        <div className="hidden lg:col-start-3 lg:row-start-3 lg:flex lg:justify-center lg:self-start">
+          <ChannapatnaToy />
+        </div>
       </div>
     </div>
   )

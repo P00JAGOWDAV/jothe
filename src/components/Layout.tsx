@@ -18,8 +18,9 @@ const NAV: Array<{ to: string; key: CopyKey; end?: boolean }> = [
 
 /** Styles a nav link, with an underline on the page you are on. */
 function navClass(active: boolean) {
-  return `inline-flex min-h-14 items-center px-3 text-[18px] font-bold ${active ? 'text-silk underline decoration-zari decoration-2 underline-offset-4' : 'text-terracotta'
-    }`
+  return `inline-flex min-h-14 items-center rounded-xl px-3 text-[18px] font-bold focus-visible:outline-2 focus-visible:outline-zari focus-visible:outline-offset-4 ${
+    active ? 'text-silk underline decoration-zari decoration-2 underline-offset-4' : 'text-terracotta'
+  }`
 }
 
 /** Draws the Ilkal border, header, festival layer, page, and footer used on every screen. */
@@ -36,7 +37,11 @@ export function Layout() {
       <IlkalBorder />
       <FestivalDecor festival={festival} slot="top" />
       <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2">
-        <NavLink to="/" className="inline-flex min-h-14 items-center" aria-label={t(lang, 'logoEn')}>
+        <NavLink
+          to="/"
+          className="inline-flex min-h-14 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-zari focus-visible:outline-offset-4"
+          aria-label={t(lang, 'logoEn')}
+        >
           <Logo />
         </NavLink>
         <nav aria-label={t(lang, 'navLabel')} className="flex flex-wrap">

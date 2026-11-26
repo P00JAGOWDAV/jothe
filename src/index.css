@@ -49,9 +49,15 @@ button {
   touch-action: manipulation;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-silk);
-  outline-offset: 3px;
+@layer base {
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-silk);
+    outline-offset: 3px;
+  }
 }
 
 @keyframes ilkalShimmer {

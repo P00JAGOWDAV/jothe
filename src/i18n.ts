@@ -21,6 +21,16 @@ const copy = {
     quote1: 'They held our hands once. Now we hold theirs.',
     quote2: "Our elders built this street. Now it's our turn to walk with them.",
     quote3: "They gave us their whole lives. Let's give them some of our time.",
+    didYouKnow: 'Did you know?',
+    fact1: 'Elder Line 14567 is a free government helpline for senior citizens.',
+    fact2: 'Only 41% of elders own a smartphone (HelpAge India, 2025).',
+    fact3: '71% of elders use basic phones (HelpAge India, 2025).',
+    fact4: "With Jothe, you don't need to type. Just press a number.",
+    journeyCaption: 'How a chit travels',
+    journeyWrite: 'Write',
+    journeyPickup: 'Pick up',
+    journeyDone: 'Done & thanks',
+    channapatnaLabel: 'Channapatna toy',
     greet1: 'ನಮಸ್ಕಾರ',
     greet2: 'Namaskara',
     greet3: 'Welcome',
@@ -86,6 +96,16 @@ const copy = {
     quote1: 'ಒಮ್ಮೆ ಅವರು ನಮ್ಮ ಕೈ ಹಿಡಿದರು, ಈಗ ನಾವು ಅವರ ಕೈ ಹಿಡಿಯೋಣ.',
     quote2: 'ನಮ್ಮ ಹಿರಿಯರು ಈ ಬೀದಿಯನ್ನು ಕಟ್ಟಿದರು. ಈಗ ಅವರ ಜೊತೆ ನಡೆಯುವ ಸರದಿ ನಮ್ಮದು.',
     quote3: 'ಅವರು ನಮಗಾಗಿ ತಮ್ಮ ಜೀವನ ಕೊಟ್ಟರು; ನಾವು ಅವರಿಗೆ ನಮ್ಮ ಸಮಯ ಕೊಡೋಣ.',
+    didYouKnow: 'ನಿಮಗೆ ಗೊತ್ತೆ?',
+    fact1: 'ಎಲ್ಡರ್ ಲೈನ್ 14567 ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಉಚಿತ ಸರ್ಕಾರಿ ಸಹಾಯವಾಣಿ.',
+    fact2: 'ಕೇವಲ 41% ಹಿರಿಯರ ಬಳಿ ಸ್ಮಾರ್ಟ್ಫೋನ್ ಇದೆ (ಹೆಲ್ಪ್ಏಜ್ ಇಂಡಿಯಾ, 2025).',
+    fact3: '71% ಹಿರಿಯರು ಸಾಮಾನ್ಯ ಫೋನ್ ಬಳಸುತ್ತಾರೆ (ಹೆಲ್ಪ್ಏಜ್ ಇಂಡಿಯಾ, 2025).',
+    fact4: 'ಜೊತೆಯಲ್ಲಿ ಟೈಪ್ ಮಾಡುವ ಅಗತ್ಯವಿಲ್ಲ. ಒಂದು ಸಂಖ್ಯೆ ಒತ್ತಿ ಸಾಕು.',
+    journeyCaption: 'ಚೀಟಿ ಹೇಗೆ ಸಾಗುತ್ತದೆ',
+    journeyWrite: 'ಬರೆಯಿರಿ',
+    journeyPickup: 'ತೆಗೆದುಕೊಳ್ಳಿ',
+    journeyDone: 'ಮುಗಿಯಿತು',
+    channapatnaLabel: 'ಚನ್ನಪಟ್ಟಣದ ಬೊಂಬೆ',
     greet1: 'ನಮಸ್ಕಾರ',
     greet2: 'Namaskara',
     greet3: 'Welcome',
@@ -152,6 +172,7 @@ const keyCopy = {
 
 export const GREETING_KEYS = ['greet1', 'greet2', 'greet3'] as const
 export const QUOTE_KEYS = ['quote1', 'quote2', 'quote3'] as const
+export const FACT_KEYS = ['fact1', 'fact2', 'fact3', 'fact4'] as const
 
 export const AREAS = [
   { value: 'Jayanagar', en: 'Jayanagar', kn: 'ಜಯನಗರ' },
